@@ -1,13 +1,14 @@
 'use client'
 
-import React from 'react'
-import MemoryFlow from '@/components/visualizations/MemoryFlow'
-import WorkflowOrchestration from '@/components/visualizations/WorkflowOrchestration'
-import CoreArchitecture from '@/components/visualizations/CoreArchitecture'
-import LearningCycle from '@/components/visualizations/LearningCycle'
-import DataIntegrationHub from '@/components/visualizations/DataIntegrationHub'
+import React, { useRef } from 'react'
+import Image from 'next/image'
+import { useParallax } from '@/hooks/useParallax'
 
-export default function Features() {
+interface FeaturesProps {
+  featureImages?: string[]
+}
+
+export default function Features({ featureImages }: FeaturesProps = {}) {
   const features = [
     {
       number: '01',
@@ -75,8 +76,23 @@ export default function Features() {
               </div>
               <div className={`flex-1 ${index % 2 === 1 ? 'md:order-1' : ''}`}>
                 <div className="h-64 bg-light-100 rounded-2xl border border-light-200 overflow-hidden relative shadow-lg">
-                  <div className="absolute inset-0 bg-gradient-to-br from-light-100 via-light-200 to-light-100 opacity-30" />
-                  <FeatureVisual index={index} />
+                  {featureImages && featureImages[index] ? (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-br from-light-100/80 via-light-200/70 to-light-100/80 z-10" />
+                      <Image
+                        src={featureImages[index]}
+                        alt={`Feature ${index + 1}`}
+                        fill
+                        className="object-cover"
+                        quality={90}
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-br from-light-100 via-light-200 to-light-100 opacity-30" />
+                      <FeatureVisual index={index} />
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -88,17 +104,10 @@ export default function Features() {
 }
 
 function FeatureVisual({ index }: { index: number }) {
-  const visualizations = [
-    <MemoryFlow key="memory" width="100%" height="100%" />,
-    <WorkflowOrchestration key="workflow" width="100%" height="100%" />,
-    <CoreArchitecture key="core" width="100%" height="100%" />,
-    <LearningCycle key="cycle" width="100%" height="100%" />,
-    <DataIntegrationHub key="hub" width="100%" height="100%" />,
-  ]
+ 
 
   return (
     <div className="relative w-full h-full p-4 flex items-center justify-center">
-      {visualizations[index] || <span className="text-foreground/40">Feature Visual {index + 1}</span>}
     </div>
   )
 }

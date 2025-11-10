@@ -1,24 +1,63 @@
 'use client'
 
-import React from 'react'
-import Gradient from '@/components/ui/Gradient'
-import ContinuousMemoryLoop from '@/components/visualizations/ContinuousMemoryLoop'
+import React, { useRef, useEffect } from 'react'
+import Image from 'next/image'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useParallax } from '@/hooks/useParallax'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
+  const backgroundRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+
+  useParallax(backgroundRef, { speed: 0.4, direction: 'down' })
+
+  useEffect(() => {
+    const content = contentRef.current
+    if (!content) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        content.children,
+        {
+          opacity: 0,
+          y: 30,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: content,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          },
+        }
+      )
+    }, content)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <Gradient className="absolute inset-0 opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-light-50 via-light-100 to-light-50" />
-      </div>
-
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <div className="w-full max-w-2xl opacity-20">
-          <ContinuousMemoryLoop width="100%" height="100%" showCaption={false} />
-        </div>
+      <div ref={backgroundRef} className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-light-50/90 via-light-100/80 to-light-50/90 z-10" />
+        <Image
+          src="/images/hero/hero-background.png"
+          alt="Hero background"
+          fill
+          className="object-cover"
+          priority
+          quality={90}
+        />
       </div>
       
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
+      <div ref={contentRef} className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">
           The Memory OS for
           <br />

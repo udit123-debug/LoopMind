@@ -1,8 +1,17 @@
 'use client'
 
-import React from 'react'
+import React, { useRef } from 'react'
+import Image from 'next/image'
+import { useParallax } from '@/hooks/useParallax'
 
-export default function Testimonials() {
+interface TestimonialsProps {
+  backgroundImage?: string
+}
+
+export default function Testimonials({ backgroundImage }: TestimonialsProps = {}) {
+  const backgroundRef = useRef<HTMLDivElement>(null)
+
+  useParallax(backgroundRef, { speed: 0.3, direction: 'down' })
   const testimonials = [
     {
       quote: 'LoopMind stands out as the premier solution for continuous learning memory in enterprise AI systems. Our agents now remember and improve from every interaction.',
@@ -23,7 +32,20 @@ export default function Testimonials() {
 
   return (
     <section className="relative py-32 bg-light-100 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-light-50 via-light-100 to-light-200 opacity-30" />
+      {backgroundImage ? (
+        <div ref={backgroundRef} className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-gradient-to-br from-light-50/80 via-light-100/70 to-light-200/80 z-10" />
+          <Image
+            src={backgroundImage}
+            alt="Testimonials background"
+            fill
+            className="object-cover"
+            quality={90}
+          />
+        </div>
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-light-50 via-light-100 to-light-200 opacity-30" />
+      )}
       
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">

@@ -1,11 +1,18 @@
 'use client'
 
-import React from 'react'
+import React, { useRef } from 'react'
+import Image from 'next/image'
 import Gradient from '@/components/ui/Gradient'
-import ImprovementGraph from '@/components/visualizations/ImprovementGraph'
-import MemoryStack from '@/components/visualizations/MemoryStack'
+import { useParallax } from '@/hooks/useParallax'
 
-export default function Stats() {
+interface StatsProps {
+  backgroundImage?: string
+}
+
+export default function Stats({ backgroundImage }: StatsProps = {}) {
+  const backgroundRef = useRef<HTMLDivElement>(null)
+
+  useParallax(backgroundRef, { speed: 0.3, direction: 'down' })
   const stats = [
     { value: '1B+', label: 'Memory nodes stored', color: '#37D7FA' },
     { value: '50k+', label: 'SDK downloads a month', color: '#4B72FE' },
@@ -14,10 +21,23 @@ export default function Stats() {
 
   return (
     <section className="relative py-32 bg-light-100 overflow-hidden">
-      <div className="absolute inset-0">
-        <Gradient className="absolute inset-0 opacity-15" />
-        <div className="absolute inset-0 bg-gradient-to-br from-light-50 via-light-100 to-light-200 opacity-60" />
-      </div>
+      {backgroundImage ? (
+        <div ref={backgroundRef} className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-gradient-to-br from-light-50/85 via-light-100/75 to-light-200/85 z-10" />
+          <Image
+            src={backgroundImage}
+            alt="Stats background"
+            fill
+            className="object-cover"
+            quality={90}
+          />
+        </div>
+      ) : (
+        <div className="absolute inset-0">
+          <Gradient className="absolute inset-0 opacity-15" />
+          <div className="absolute inset-0 bg-gradient-to-br from-light-50 via-light-100 to-light-200 opacity-60" />
+        </div>
+      )}
       
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
@@ -28,7 +48,6 @@ export default function Stats() {
 
         <div className="mb-16 bg-light-50 rounded-2xl p-8 border border-light-200 overflow-hidden">
           <div className="w-full max-w-4xl mx-auto">
-            <ImprovementGraph width="100%" height="300" />
           </div>
         </div>
 
@@ -53,7 +72,6 @@ export default function Stats() {
 
         <div className="mt-16 bg-light-50 rounded-2xl p-8 border border-light-200 overflow-hidden flex justify-center">
           <div className="w-full max-w-xs">
-            <MemoryStack width="100%" height="400" />
           </div>
         </div>
       </div>

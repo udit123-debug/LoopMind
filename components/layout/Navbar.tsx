@@ -60,22 +60,22 @@ export default function Navbar() {
         </div>
       </div>
 
-      {isMobileMenuOpen && (
+        {isMobileMenuOpen && (
         <div className="md:hidden bg-light-50 border-t border-light-200">
-          <div className="px-6 py-4 space-y-4">
-            {['Product', 'Solutions', 'Resources', 'Company'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="block text-foreground/80 hover:text-foreground transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item}
-              </a>
-            ))}
-          </div>
+            <div className="px-6 py-4 space-y-4">
+              {['Product', 'Solutions', 'Resources', 'Company'].map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  className="block text-foreground/80 hover:text-foreground transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
         </div>
-      )}
+        )}
     </nav>
   )
 }
